@@ -3,705 +3,615 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joyería — Seguimiento de Proyectos</title>
+<title>TallerPro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #B8973A; --gold-light: #E8D48A; --gold-pale: #F5EFD6;
+  --ink: #1C1A14; --ink-mid: #4A4637; --ink-soft: #7A7565;
+  --surface: #FDFAF2; --surface-2: #F5F0E0; --surface-3: #EDE8D4;
+  --border: rgba(184,151,58,0.18); --border-strong: rgba(184,151,58,0.38);
+  --radius: 12px; --radius-sm: 8px;
+  --sidebar-w: 220px;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--surface); color: var(--ink); min-height: 100vh; font-size: 15px; }
 
-  :root {
-    --gold: #B8973A;
-    --gold-light: #E8D48A;
-    --gold-pale: #F5EFD6;
-    --ink: #1C1A14;
-    --ink-mid: #4A4637;
-    --ink-soft: #7A7565;
-    --surface: #FDFAF2;
-    --surface-2: #F5F0E0;
-    --surface-3: #EDE8D4;
-    --border: rgba(184,151,58,0.2);
-    --border-strong: rgba(184,151,58,0.4);
-    --radius: 12px;
-    --radius-sm: 8px;
-  }
+/* LOGIN */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.login-box { width: 100%; max-width: 400px; text-align: center; }
+.login-mark { font-family: 'DM Serif Display', serif; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.login-mark::before, .login-mark::after { content: ''; height: 1px; width: 32px; background: var(--gold-light); }
+.login-title { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--ink); line-height: 1.1; margin-bottom: 0.4rem; }
+.login-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 2.5rem; }
+.login-card { background: white; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.workers-login { display: flex; flex-direction: column; gap: 10px; }
+.worker-login-btn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; transition: border-color 0.15s, background 0.15s; text-align: left; font-family: 'DM Sans', sans-serif; }
+.worker-login-btn:hover { border-color: var(--gold); background: var(--gold-pale); }
+.wl-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+.wl-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+.wl-role { font-size: 12px; color: var(--ink-soft); }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--surface);
-    color: var(--ink);
-    min-height: 100vh;
-    font-size: 15px;
-  }
+/* LAYOUT */
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar { width: var(--sidebar-w); background: white; border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 20; }
+.sidebar-brand { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+.sidebar-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); }
+.sidebar-logo span { color: var(--gold); }
+.sidebar-user { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.sidebar-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+.sidebar-username { font-size: 13px; font-weight: 500; }
+.sidebar-userrole { font-size: 11px; color: var(--ink-soft); }
+.sidebar-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+.nav-section { padding: 8px 16px 4px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; color: var(--ink-mid); cursor: pointer; transition: background 0.12s, color 0.12s; border-left: 2px solid transparent; }
+.nav-item:hover { background: var(--surface-2); color: var(--ink); }
+.nav-item.active { background: var(--gold-pale); color: var(--gold); border-left-color: var(--gold); font-weight: 500; }
+.nav-item-icon { font-size: 16px; width: 18px; text-align: center; }
+.sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--border); }
+.btn-logout { width: 100%; background: transparent; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); cursor: pointer; transition: background 0.12s; }
+.btn-logout:hover { background: var(--surface-2); }
+.main { margin-left: var(--sidebar-w); flex: 1; }
+.topbar { background: white; border-bottom: 1px solid var(--border); padding: 14px 2rem; display: flex; align-items: center; justify-content: space-between; }
+.topbar-title { font-family: 'DM Serif Display', serif; font-size: 20px; }
+.topbar-sub { font-size: 12px; color: var(--ink-soft); margin-top: 1px; }
+.page { padding: 2rem; max-width: 960px; }
+.section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  /* LOGIN */
-  .login-wrap {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface);
-    padding: 2rem;
-  }
-  .login-box {
-    width: 100%;
-    max-width: 380px;
-    text-align: center;
-  }
-  .login-mark {
-    font-family: 'DM Serif Display', serif;
-    font-size: 11px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-  .login-mark::before, .login-mark::after {
-    content: '';
-    height: 1px;
-    width: 32px;
-    background: var(--gold-light);
-  }
-  .login-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    color: var(--ink);
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-  }
-  .login-sub {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 2.5rem;
-  }
-  .login-card {
-    background: white;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .field-label {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 500;
-  }
-  select, input {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.15s;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-  select:focus, input:focus { border-color: var(--gold); }
-  .select-wrap { position: relative; }
-  .select-wrap::after {
-    content: '▾';
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-    pointer-events: none;
-    font-size: 12px;
-  }
-  .btn {
-    background: var(--ink);
-    color: var(--gold-light);
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 12px 20px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    width: 100%;
-    letter-spacing: 0.04em;
-    transition: opacity 0.15s;
-  }
-  .btn:hover { opacity: 0.85; }
-  .btn-outline {
-    background: transparent;
-    color: var(--ink-mid);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    padding: 8px 16px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn-outline:hover { background: var(--surface-2); }
+/* WORKERS GRID */
+.workers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+.worker-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+.worker-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.wc-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+.wc-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+.wc-role { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+.badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.badge-active { background: #EAF3DE; color: #3B6D11; }
+.badge-idle { background: var(--surface-2); color: var(--ink-soft); }
+.badge-completado { background: #EAF3DE; color: #3B6D11; }
+.badge-cancelado { background: #FCEBEB; color: #A32D2D; }
+.wc-project { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+.wc-project b { color: var(--ink); font-weight: 500; }
 
-  /* HEADER */
-  .header {
-    background: white;
-    border-bottom: 1px solid var(--border);
-    padding: 14px 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .header-brand {
-    font-family: 'DM Serif Display', serif;
-    font-size: 16px;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .header-brand span {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    color: var(--ink-soft);
-    font-weight: 400;
-  }
-  .header-right { display: flex; align-items: center; gap: 10px; }
-  .header-user {
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
+/* PROJECTS */
+.projects-tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.ptab { padding: 8px 16px; font-size: 13px; color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.12s; }
+.ptab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+.ptab:hover { color: var(--ink); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.project-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: border-color 0.15s; }
+.project-card:hover { border-color: var(--gold); }
+.pc-code { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.06em; margin-bottom: 4px; }
+.pc-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.pc-worker { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+.pc-meta { font-size: 12px; color: var(--ink-soft); display: flex; gap: 10px; flex-wrap: wrap; }
+.pc-meta span { background: var(--surface-2); padding: 2px 8px; border-radius: 20px; }
+.btn-new { background: var(--ink); color: var(--gold-light); border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
+.btn-new:hover { opacity: 0.85; }
 
-  /* LAYOUT */
-  .page { padding: 2rem; max-width: 900px; margin: 0 auto; }
-  .section-title {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 500;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+/* FORM */
+.form-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; }
+.field-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 6px; font-weight: 500; }
+select, input, textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.15s; appearance: none; -webkit-appearance: none; }
+textarea { resize: vertical; min-height: 90px; }
+select:focus, input:focus, textarea:focus { border-color: var(--gold); }
+.select-wrap { position: relative; }
+.select-wrap::after { content: '▾'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--gold); pointer-events: none; font-size: 12px; }
+.form-row { margin-bottom: 14px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.btn { background: var(--ink); color: var(--gold-light); border: none; border-radius: var(--radius-sm); padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
+.btn:hover { opacity: 0.85; }
+.btn-cancel { background: transparent; color: var(--ink-mid); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; margin-right: 10px; }
+.btn-cancel:hover { background: var(--surface-2); }
+.success-banner { background: #EAF3DE; color: #3B6D11; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; margin-top: 10px; display: none; }
+.error-banner { background: #FCEBEB; color: #A32D2D; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; margin-top: 10px; display: none; }
 
-  /* WORKER GRID */
-  .workers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-    margin-bottom: 2rem;
-  }
-  .worker-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    cursor: pointer;
-    transition: border-color 0.2s, transform 0.15s;
-  }
-  .worker-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-2px);
-  }
-  .avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 12px;
-    background: var(--gold-pale);
-    color: var(--gold);
-    border: 1px solid var(--border-strong);
-  }
-  .worker-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
-  .worker-role { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-weight: 500;
-  }
-  .badge-active { background: #EAF3DE; color: #3B6D11; }
-  .badge-idle { background: var(--surface-2); color: var(--ink-soft); }
-  .worker-project { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
-  .worker-project b { color: var(--ink); font-weight: 500; }
+/* DETAIL */
+.back-btn { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; margin-bottom: 1.5rem; padding: 0; }
+.back-btn:hover { color: var(--ink); }
+.detail-header { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 14px; }
+.detail-code { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.08em; margin-bottom: 6px; }
+.detail-name { font-family: 'DM Serif Display', serif; font-size: 24px; margin-bottom: 6px; }
+.detail-meta { font-size: 13px; color: var(--ink-soft); display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.fields-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+.field-pill { background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 12px; }
+.fp-label { font-size: 11px; color: var(--ink-soft); margin-bottom: 3px; }
+.fp-value { font-size: 14px; font-weight: 500; }
+.notes-box { background: var(--surface-2); border-radius: var(--radius-sm); padding: 14px; font-size: 14px; line-height: 1.6; color: var(--ink-mid); margin-top: 10px; }
+.detail-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.btn-status { padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid; font-family: 'DM Sans', sans-serif; transition: opacity 0.15s; }
+.btn-completar { background: #EAF3DE; color: #3B6D11; border-color: #C0DD97; }
+.btn-cancelar { background: #FCEBEB; color: #A32D2D; border-color: #F7C1C1; }
+.btn-reactivar { background: var(--gold-pale); color: var(--gold); border-color: var(--border-strong); }
 
-  /* ASSIGN FORM */
-  .form-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-  }
-  .form-row { margin-bottom: 14px; }
-  .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .success-banner {
-    background: #EAF3DE;
-    color: #3B6D11;
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: 13px;
-    margin-top: 10px;
-    display: none;
-  }
-  .error-banner {
-    background: #FCEBEB;
-    color: #A32D2D;
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: 13px;
-    margin-top: 10px;
-    display: none;
-  }
-
-  /* PROFILE */
-  .back-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: var(--ink-soft);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 1.5rem;
-    padding: 0;
-  }
-  .back-btn:hover { color: var(--ink); }
-  .profile-header {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 12px;
-  }
-  .profile-avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--gold-pale);
-    color: var(--gold);
-    border: 1px solid var(--border-strong);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-  .current-job-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    margin-bottom: 12px;
-  }
-  .job-name { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
-  .job-date { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
-  .mats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
-  .mat-pill {
-    background: var(--surface-2);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-  }
-  .mat-tipo { font-size: 11px; color: var(--ink-soft); margin-bottom: 3px; }
-  .mat-g { font-size: 15px; font-weight: 500; color: var(--ink); }
-  .history-item {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .history-name { font-size: 13px; font-weight: 500; }
-  .history-meta { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-  .history-right { text-align: right; flex-shrink: 0; }
-
-  /* LOADING */
-  .loading {
-    text-align: center;
-    padding: 3rem;
-    color: var(--ink-soft);
-    font-size: 14px;
-  }
-  .spinner {
-    width: 24px;
-    height: 24px;
-    border: 2px solid var(--border-strong);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 12px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .empty { font-size: 13px; color: var(--ink-soft); padding: 1rem 0; }
-  .sep { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+/* LOADING */
+.loading { text-align: center; padding: 3rem; color: var(--ink-soft); font-size: 14px; }
+.spinner { width: 24px; height: 24px; border: 2px solid var(--border-strong); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { font-size: 13px; color: var(--ink-soft); padding: 2rem 0; text-align: center; }
+.sep { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+.oro-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.oro-btn { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 20px; font-size: 13px; cursor: pointer; background: var(--surface); font-family: 'DM Sans', sans-serif; color: var(--ink-mid); transition: all 0.12s; }
+.oro-btn.selected { background: var(--gold-pale); border-color: var(--gold); color: var(--gold); font-weight: 500; }
 </style>
 </head>
 <body>
-
 <div id="app"></div>
-
 <script>
 const SUPA_URL = 'https://wgmsmnhvughaorsdjslf.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndnbXNtbmh2dWdoYW9yc2Rqc2xmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0NDUzMzUsImV4cCI6MjA5NjAyMTMzNX0.pXWFE4e8XatLO6NYDsXgkht7LrPJu16eaahZ8u0_LUU';
-
 const H = { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY };
 
 async function db(path, opts = {}) {
   const r = await fetch(SUPA_URL + '/rest/v1/' + path, { headers: H, ...opts });
+  if (!r.ok) { const text = await r.text(); let msg = r.statusText; try { msg = JSON.parse(text).message || msg; } catch(e){} throw new Error(msg); }
+  if (r.status === 204 || r.headers.get('content-length') === '0') return null;
   const text = await r.text();
-  const data = text ? JSON.parse(text) : null;
-  if (!r.ok) throw new Error((data && data.message) || r.statusText);
-  return data;
+  return text ? JSON.parse(text) : null;
 }
 
-let STATE = { screen: 'login', user: null, role: null, workerId: null, workers: [], detail: null };
+const WORKERS_STATIC = [
+  { id: null, nombre: 'Francis Belmar',    iniciales: 'FB', rol: 'Joyero' },
+  { id: null, nombre: 'Ricardo Rodriguez', iniciales: 'RR', rol: 'Joyero' },
+  { id: null, nombre: 'Carlos Molina',     iniciales: 'CM', rol: 'Joyero' },
+];
 
-// ── RENDER ──────────────────────────────────────────────
+let STATE = { screen: 'login', user: null, workerId: null, workers: [], section: 'joyeros', proyTab: 'activo', detailId: null };
+
 function render(html) { document.getElementById('app').innerHTML = html; }
 
-function header(userName, extra = '') {
-  return `<div class="header">
-    <div class="header-brand">✦ Joyería <span>/ Seguimiento de proyectos</span></div>
-    <div class="header-right">
-      <span class="header-user">${userName}</span>
-      ${extra}
-      <button class="btn-outline" onclick="logout()">Salir</button>
-    </div>
-  </div>`;
-}
-
 // ── LOGIN ────────────────────────────────────────────────
-function showLogin(msg = '') {
-  STATE.screen = 'login';
-  render(`
-  <div class="login-wrap">
-    <div class="login-box">
-      <div class="login-mark">Departamento de joyería</div>
-      <h1 class="login-title">Seguimiento<br>de proyectos</h1>
-      <p class="login-sub">Selecciona tu perfil para continuar</p>
-      <div class="login-card">
-        ${msg ? `<div class="error-banner" style="display:block">${msg}</div>` : ''}
-        <div>
-          <label class="field-label">Ingresar como</label>
-          <div class="select-wrap">
-            <select id="login-sel">
-              <option value="">— Seleccionar —</option>
-              <option value="jefe">Jefe de área</option>
-              ${STATE.workers.map(w => `<option value="${w.id}">${w.nombre} — ${w.rol}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-        <button class="btn" onclick="doLogin()">Ingresar</button>
-      </div>
-    </div>
-  </div>`);
-}
-
-async function loadWorkers() {
-  render(`<div class="loading"><div class="spinner"></div>Cargando...</div>`);
+async function loadAndLogin() {
+  render(`<div class="login-wrap"><div class="loading"><div class="spinner"></div>Cargando...</div></div>`);
   try {
     STATE.workers = await db('joyeros?order=nombre');
   } catch(e) {
-    render(`<div class="loading">Error al conectar con la base de datos.<br><small>${e.message}</small></div>`);
+    render(`<div class="login-wrap"><div class="loading">Error al conectar.<br><small>${e.message}</small></div></div>`);
     return;
   }
   showLogin();
 }
 
-function doLogin() {
-  const v = document.getElementById('login-sel').value;
-  if (!v) return;
-  if (v === 'jefe') {
-    STATE.role = 'jefe'; STATE.user = 'Jefe de área';
-    showJefe();
-  } else {
-    STATE.role = 'joyero'; STATE.workerId = v;
-    const w = STATE.workers.find(x => x.id === v);
-    STATE.user = w.nombre;
-    showJoyero(v);
-  }
-}
-
-function logout() { STATE.role = null; STATE.user = null; showLogin(); }
-
-// ── JEFE ─────────────────────────────────────────────────
-async function showJefe() {
-  STATE.screen = 'jefe';
-  render(header('Jefe de área') + `<div class="page"><div class="loading"><div class="spinner"></div>Cargando equipo...</div></div>`);
-  try {
-    const [workers, proyectos, materiales] = await Promise.all([
-      db('joyeros?order=nombre'),
-      db('proyectos?estado=eq.activo&order=fecha.desc'),
-      db('materiales?select=*')
-    ]);
-    STATE.workers = workers;
-    renderJefe(workers, proyectos, materiales);
-  } catch(e) {
-    render(header('Jefe de área') + `<div class="page"><div class="error-banner" style="display:block">Error: ${e.message}</div></div>`);
-  }
-}
-
-function renderJefe(workers, proyectos, materiales) {
-  const cards = workers.map(w => {
-    const p = proyectos.find(x => x.joyero_id === w.id);
-    return `<div class="worker-card" onclick="showDetalle('${w.id}')">
-      <div class="avatar">${w.iniciales}</div>
-      <p class="worker-name">${w.nombre}</p>
-      <p class="worker-role">${w.rol}</p>
-      <span class="badge ${p ? 'badge-active' : 'badge-idle'}">${p ? 'En producción' : 'Disponible'}</span>
-      <p class="worker-project">${p ? `<b>${p.nombre}</b>` : 'Sin proyecto activo'}</p>
-    </div>`;
-  }).join('');
-
-  const workerOpts = workers.map(w => `<option value="${w.id}">${w.nombre}</option>`).join('');
-
-  render(header('Jefe de área') + `
-  <div class="page">
-    <div class="section-title">Equipo — ${workers.length} joyeros</div>
-    <div class="workers-grid">${cards}</div>
-
-    <div class="section-title">Asignar nuevo trabajo</div>
-    <div class="form-card">
-      <div class="form-row">
-        <label class="field-label">Joyero asignado</label>
-        <div class="select-wrap"><select id="af-worker">${workerOpts}</select></div>
+function showLogin() {
+  const btns = STATE.workers.map(w => `
+    <button class="worker-login-btn" onclick="doLogin('${w.id}')">
+      <div class="wl-avatar">${w.iniciales}</div>
+      <div><p class="wl-name">${w.nombre}</p><p class="wl-role">${w.rol}</p></div>
+    </button>`).join('');
+  render(`
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-mark">Departamento de joyería</div>
+      <h1 class="login-title">TallerPro</h1>
+      <p class="login-sub">¿Quién eres hoy?</p>
+      <div class="login-card">
+        <div class="workers-login">${btns}</div>
       </div>
-      <div class="form-row">
-        <label class="field-label">Nombre de la pieza / proyecto</label>
-        <input id="af-name" placeholder="Ej: Anillo solitario 18k" />
-      </div>
-      <div class="form-row">
-        <label class="field-label">Descripción</label>
-        <input id="af-desc" placeholder="Detalles del encargo..." />
-      </div>
-      <div class="form-row">
-        <label class="field-label">Materiales asignados (gramos)</label>
-        <div class="form-grid-3" style="margin-bottom:10px">
-          <div><label class="field-label">Oro Amarillo</label><input id="m-oroam" type="number" step="0.1" min="0" placeholder="0.0" /></div>
-          <div><label class="field-label">Oro Blanco</label><input id="m-orobl" type="number" step="0.1" min="0" placeholder="0.0" /></div>
-          <div><label class="field-label">Soldadura</label><input id="m-sold" type="number" step="0.1" min="0" placeholder="0.0" /></div>
-        </div>
-        <div class="form-grid-2">
-          <div><label class="field-label">Otro material</label><input id="m-otro-n" placeholder="Nombre" /></div>
-          <div><label class="field-label">Cantidad (g)</label><input id="m-otro-g" type="number" step="0.1" min="0" placeholder="0.0" /></div>
-        </div>
-      </div>
-      <button class="btn" onclick="asignar()">Asignar trabajo</button>
-      <div class="success-banner" id="ok-msg">✓ Trabajo asignado correctamente</div>
-      <div class="error-banner" id="err-msg"></div>
     </div>
   </div>`);
 }
 
-async function asignar() {
-  const wid  = document.getElementById('af-worker').value;
-  const name = document.getElementById('af-name').value.trim();
-  const desc = document.getElementById('af-desc').value.trim();
-  if (!name) { document.getElementById('af-name').focus(); return; }
+function doLogin(wid) {
+  const w = STATE.workers.find(x => x.id === wid);
+  STATE.user = w; STATE.workerId = wid; STATE.screen = 'app'; STATE.section = 'joyeros';
+  showApp();
+}
 
-  const oroam = parseFloat(document.getElementById('m-oroam').value) || 0;
-  const orobl = parseFloat(document.getElementById('m-orobl').value) || 0;
-  const sold  = parseFloat(document.getElementById('m-sold').value)  || 0;
-  const otroN = document.getElementById('m-otro-n').value.trim();
-  const otroG = parseFloat(document.getElementById('m-otro-g').value) || 0;
+function logout() { STATE.screen = 'login'; STATE.user = null; STATE.workerId = null; showLogin(); }
+
+// ── SIDEBAR ──────────────────────────────────────────────
+function sidebar() {
+  const w = STATE.user;
+  const navItems = [
+    { id: 'joyeros',   icon: '◈', label: 'Joyeros' },
+    { id: 'proyectos', icon: '◉', label: 'Proyectos' },
+    { id: 'nuevo',     icon: '＋', label: 'Nuevo proyecto' },
+  ];
+  const navHtml = navItems.map(n => `
+    <div class="nav-item ${STATE.section === n.id ? 'active' : ''}" onclick="setSection('${n.id}')">
+      <span class="nav-item-icon">${n.icon}</span>${n.label}
+    </div>`).join('');
+  return `
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">Taller<span>Pro</span></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">${w.iniciales}</div>
+      <div><p class="sidebar-username">${w.nombre.split(' ')[0]}</p><p class="sidebar-userrole">${w.rol}</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Principal</div>
+      ${navHtml}
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+    </div>
+  </div>`;
+}
+
+function setSection(s) { STATE.section = s; STATE.detailId = null; showApp(); }
+
+// ── APP SHELL ────────────────────────────────────────────
+function showApp() {
+  if (STATE.section === 'joyeros')   showJoyeros();
+  else if (STATE.section === 'proyectos') showProyectos();
+  else if (STATE.section === 'nuevo') showNuevoProyecto();
+  else if (STATE.section === 'detalle') showDetalle();
+}
+
+// ── JOYEROS ──────────────────────────────────────────────
+async function showJoyeros() {
+  STATE.section = 'joyeros';
+  renderShell('Joyeros', 'Equipo del taller', `<div class="loading"><div class="spinner"></div>Cargando...</div>`);
+  try {
+    const proyectos = await db('proyectos?estado=eq.activo&order=fecha.desc');
+    const cards = STATE.workers.map(w => {
+      const p = proyectos.find(x => x.joyero_id === w.id);
+      return `<div class="worker-card" onclick="verJoyero('${w.id}')">
+        <div class="wc-avatar">${w.iniciales}</div>
+        <p class="wc-name">${w.nombre}</p>
+        <p class="wc-role">${w.rol}</p>
+        <span class="badge ${p ? 'badge-active' : 'badge-idle'}">${p ? 'En producción' : 'Disponible'}</span>
+        <p class="wc-project">${p ? `<b>${p.nombre}</b>` : 'Sin proyecto activo'}</p>
+      </div>`;
+    }).join('');
+    document.getElementById('page-content').innerHTML = `
+      <div class="section-title">Equipo — ${STATE.workers.length} joyeros</div>
+      <div class="workers-grid">${cards}</div>`;
+  } catch(e) { document.getElementById('page-content').innerHTML = `<div class="error-banner" style="display:block">Error: ${e.message}</div>`; }
+}
+
+async function verJoyero(wid) {
+  const w = STATE.workers.find(x => x.id === wid);
+  renderShell(w.nombre, w.rol, `<div class="loading"><div class="spinner"></div>Cargando...</div>`);
+  try {
+    const proyectos = await db(`proyectos?joyero_id=eq.${wid}&order=fecha.desc`);
+    const activo = proyectos.find(p => p.estado === 'activo');
+    const historial = proyectos.filter(p => p.estado !== 'activo');
+    let mats = [];
+    if (activo) mats = await db(`materiales?proyecto_id=eq.${activo.id}`);
+
+    const matsHtml = mats.length ? mats.map(m => `
+      <div class="field-pill"><p class="fp-label">${m.tipo}</p><p class="fp-value">${parseFloat(m.gramos).toFixed(1)} g</p></div>`).join('')
+      : '<p style="font-size:13px;color:var(--ink-soft)">Sin materiales.</p>';
+
+    const histHtml = historial.length ? historial.map(h => `
+      <div class="project-card" onclick="verDetalle('${h.id}')">
+        <p class="pc-code">${h.codigo || '—'}</p>
+        <p class="pc-name">${h.nombre}</p>
+        <p class="pc-worker">${h.fecha}</p>
+        <span class="badge badge-${h.estado}">${h.estado}</span>
+      </div>`).join('') : '<p class="empty">Sin historial aún.</p>';
+
+    document.getElementById('page-content').innerHTML = `
+      <button class="back-btn" onclick="showJoyeros()">← Volver</button>
+      <div class="detail-header" style="display:flex;align-items:center;gap:1rem">
+        <div class="wc-avatar" style="width:56px;height:56px;font-size:16px;flex-shrink:0">${w.iniciales}</div>
+        <div>
+          <p style="font-size:20px;font-weight:500">${w.nombre}</p>
+          <p style="font-size:13px;color:var(--ink-soft)">${w.rol}</p>
+          <span class="badge ${activo?'badge-active':'badge-idle'}" style="margin-top:6px;display:inline-block">${activo?'En producción':'Disponible'}</span>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:1.5rem">Proyecto actual</div>
+      <div class="form-card">
+        ${activo ? `
+          <p style="font-size:16px;font-weight:500;margin-bottom:4px">${activo.nombre}</p>
+          <p style="font-size:12px;color:var(--ink-soft);margin-bottom:14px">Desde ${activo.fecha}${activo.ciudad?' · '+activo.ciudad:''}</p>
+          <div class="fields-grid">${matsHtml}</div>
+          <div style="margin-top:10px"><button class="btn" onclick="verDetalle('${activo.id}')">Ver ficha completa →</button></div>
+        ` : '<p class="empty" style="padding:0.5rem 0">Sin proyecto activo.</p>'}
+      </div>
+      <div class="section-title">Historial</div>
+      <div class="projects-grid">${histHtml}</div>`;
+  } catch(e) { document.getElementById('page-content').innerHTML = `<div class="error-banner" style="display:block">Error: ${e.message}</div>`; }
+}
+
+// ── PROYECTOS ────────────────────────────────────────────
+async function showProyectos() {
+  STATE.section = 'proyectos';
+  renderShell('Proyectos', 'Todos los trabajos del taller', `<div class="loading"><div class="spinner"></div>Cargando...</div>`);
+  try {
+    const proyectos = await db('proyectos?order=fecha.desc');
+    renderProyectos(proyectos);
+  } catch(e) { document.getElementById('page-content').innerHTML = `<div class="error-banner" style="display:block">Error: ${e.message}</div>`; }
+}
+
+function renderProyectos(proyectos) {
+  const tab = STATE.proyTab;
+  const filtered = proyectos.filter(p => p.estado === tab);
+  const cards = filtered.length ? filtered.map(p => {
+    const w = STATE.workers.find(x => x.id === p.joyero_id);
+    return `<div class="project-card" onclick="verDetalle('${p.id}')">
+      <p class="pc-code">${p.codigo || 'Sin código'}</p>
+      <p class="pc-name">${p.nombre}</p>
+      <p class="pc-worker">${w ? w.nombre : '—'} · ${p.fecha}</p>
+      <div class="pc-meta">
+        ${p.tipo_oro ? `<span>${p.tipo_oro}</span>` : ''}
+        ${p.ciudad ? `<span>${p.ciudad}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('') : `<p class="empty">No hay proyectos ${tab === 'activo' ? 'activos' : tab === 'completado' ? 'completados' : 'cancelados'}.</p>`;
+
+  document.getElementById('page-content').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <div></div>
+      <button class="btn-new" onclick="setSection('nuevo')">+ Nuevo proyecto</button>
+    </div>
+    <div class="projects-tabs">
+      <div class="ptab ${tab==='activo'?'active':''}" onclick="setProyTab('activo','${JSON.stringify(proyectos).replace(/'/g,"\\'")}')">Activos</div>
+      <div class="ptab ${tab==='completado'?'active':''}" onclick="setProyTab('completado','${JSON.stringify(proyectos).replace(/'/g,"\\'")}')">Completados</div>
+      <div class="ptab ${tab==='cancelado'?'active':''}" onclick="setProyTab('cancelado','${JSON.stringify(proyectos).replace(/'/g,"\\'")}')">Cancelados</div>
+    </div>
+    <div class="projects-grid">${cards}</div>`;
+}
+
+function setProyTab(tab, dataStr) {
+  STATE.proyTab = tab;
+  try { renderProyectos(JSON.parse(dataStr)); } catch(e) { showProyectos(); }
+}
+
+// ── NUEVO PROYECTO ───────────────────────────────────────
+function showNuevoProyecto() {
+  STATE.section = 'nuevo';
+  const workerOpts = STATE.workers.map(w => `<option value="${w.id}" ${w.id===STATE.workerId?'selected':''}>${w.nombre}</option>`).join('');
+  renderShell('Nuevo proyecto', 'Registrar trabajo', `
+    <div class="form-card">
+      <div class="section-title">Identificación</div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="field-label">Joyero asignado</label><div class="select-wrap"><select id="f-worker">${workerOpts}</select></div></div>
+        <div class="form-row"><label class="field-label">Código</label><input id="f-codigo" placeholder="Ej: JOY-001" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="field-label">Nombre del trabajo</label><input id="f-nombre" placeholder="Ej: Anillo solitario 18k" /></div>
+        <div class="form-row"><label class="field-label">Ciudad</label><input id="f-ciudad" placeholder="Ej: Santiago" /></div>
+      </div>
+
+      <div class="section-title" style="margin-top:0.5rem">Material que recibe (gr)</div>
+      <div class="form-grid-3">
+        <div class="form-row"><label class="field-label">Oro Amarillo (g)</label><input id="m-oroam" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+        <div class="form-row"><label class="field-label">Oro Blanco (g)</label><input id="m-orobl" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+        <div class="form-row"><label class="field-label">Soldadura (g)</label><input id="m-sold" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="field-label">Otro material</label><input id="m-otro-n" placeholder="Nombre" /></div>
+        <div class="form-row"><label class="field-label">Cantidad (g)</label><input id="m-otro-g" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+      </div>
+
+      <div class="section-title" style="margin-top:0.5rem">Ficha técnica</div>
+      <div class="form-row">
+        <label class="field-label">Tipo de oro</label>
+        <div class="oro-btn-group">
+          <button class="oro-btn" id="oro-amarillo" onclick="selectOro('Oro Amarillo')">Oro Amarillo</button>
+          <button class="oro-btn" id="oro-blanco"   onclick="selectOro('Oro Blanco')">Oro Blanco</button>
+          <button class="oro-btn" id="oro-rosado"   onclick="selectOro('Oro Rosado')">Oro Rosado</button>
+        </div>
+        <input type="hidden" id="f-tipo-oro" />
+      </div>
+      <div class="form-grid-3">
+        <div class="form-row"><label class="field-label">Grosor (mm)</label><input id="f-grosor" type="number" step="0.1" min="0" placeholder="0.0" /></div>
+        <div class="form-row"><label class="field-label">Peso pieza (g)</label><input id="f-peso" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+        <div class="form-row"><label class="field-label">Fecha entrega</label><input id="f-entrega" type="date" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="field-label">Talla hombre</label><input id="f-talla-h" placeholder="Ej: 20" /></div>
+        <div class="form-row"><label class="field-label">Grabado hombre</label><input id="f-grabado-h" placeholder="Texto a grabar" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="field-label">Talla mujer</label><input id="f-talla-m" placeholder="Ej: 14" /></div>
+        <div class="form-row"><label class="field-label">Grabado mujer</label><input id="f-grabado-m" placeholder="Texto a grabar" /></div>
+      </div>
+      <div class="form-row"><label class="field-label">Datos adicionales</label><textarea id="f-notas" placeholder="Cualquier información relevante del trabajo..."></textarea></div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:0.5rem">
+        <button class="btn-cancel" onclick="setSection('proyectos')">Cancelar</button>
+        <button class="btn" onclick="guardarProyecto()">Guardar proyecto</button>
+      </div>
+      <div class="success-banner" id="ok-msg">✓ Proyecto guardado correctamente</div>
+      <div class="error-banner" id="err-msg"></div>
+    </div>`);
+}
+
+function selectOro(tipo) {
+  document.querySelectorAll('.oro-btn').forEach(b => b.classList.remove('selected'));
+  const map = {'Oro Amarillo':'oro-amarillo','Oro Blanco':'oro-blanco','Oro Rosado':'oro-rosado'};
+  document.getElementById(map[tipo]).classList.add('selected');
+  document.getElementById('f-tipo-oro').value = tipo;
+}
+
+async function guardarProyecto() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  if (!nombre) { document.getElementById('f-nombre').focus(); return; }
+  const wid    = document.getElementById('f-worker').value;
+  const codigo = document.getElementById('f-codigo').value.trim();
+  const ciudad = document.getElementById('f-ciudad').value.trim();
+  const tipoOro= document.getElementById('f-tipo-oro').value;
+  const grosor = parseFloat(document.getElementById('f-grosor').value) || null;
+  const peso   = parseFloat(document.getElementById('f-peso').value) || null;
+  const entrega= document.getElementById('f-entrega').value || null;
+  const tallaH = document.getElementById('f-talla-h').value.trim() || null;
+  const grabH  = document.getElementById('f-grabado-h').value.trim() || null;
+  const tallaM = document.getElementById('f-talla-m').value.trim() || null;
+  const grabM  = document.getElementById('f-grabado-m').value.trim() || null;
+  const notas  = document.getElementById('f-notas').value.trim() || null;
+  const oroam  = parseFloat(document.getElementById('m-oroam').value) || 0;
+  const orobl  = parseFloat(document.getElementById('m-orobl').value) || 0;
+  const sold   = parseFloat(document.getElementById('m-sold').value)  || 0;
+  const otroN  = document.getElementById('m-otro-n').value.trim();
+  const otroG  = parseFloat(document.getElementById('m-otro-g').value) || 0;
 
   try {
-    // Marcar proyectos anteriores como completados
-    const prev = await db(`proyectos?joyero_id=eq.${wid}&estado=eq.activo`);
-    for (const p of prev) {
-      await db(`proyectos?id=eq.${p.id}`, { method: 'PATCH', body: JSON.stringify({ estado: 'completado' }) });
-    }
-
-    // Crear nuevo proyecto
     const [proy] = await db('proyectos', {
       method: 'POST',
       headers: { ...H, 'Prefer': 'return=representation' },
-      body: JSON.stringify({ joyero_id: wid, nombre: name, descripcion: desc || null, estado: 'activo' })
+      body: JSON.stringify({ joyero_id: wid, nombre, codigo: codigo||null, ciudad: ciudad||null,
+        tipo_oro: tipoOro||null, grosor_mm: grosor, peso_gr: peso, fecha_entrega: entrega,
+        talla_hombre: tallaH, grabado_hombre: grabH, talla_mujer: tallaM, grabado_mujer: grabM,
+        notas, estado: 'activo' })
     });
-
-    // Insertar materiales
     const mats = [];
     if (oroam > 0) mats.push({ proyecto_id: proy.id, tipo: 'Oro Amarillo', gramos: oroam });
     if (orobl > 0) mats.push({ proyecto_id: proy.id, tipo: 'Oro Blanco',   gramos: orobl });
-    if (sold  > 0) mats.push({ proyecto_id: proy.id, tipo: 'Soldadura',     gramos: sold  });
+    if (sold  > 0) mats.push({ proyecto_id: proy.id, tipo: 'Soldadura',     gramos: sold });
     if (otroN && otroG > 0) mats.push({ proyecto_id: proy.id, tipo: otroN, gramos: otroG });
     if (mats.length > 0) await db('materiales', { method: 'POST', body: JSON.stringify(mats) });
-
     document.getElementById('ok-msg').style.display = 'block';
-    setTimeout(() => { document.getElementById('ok-msg').style.display = 'none'; showJefe(); }, 1500);
+    setTimeout(() => { STATE.section = 'proyectos'; STATE.proyTab = 'activo'; showProyectos(); }, 1200);
   } catch(e) {
     const el = document.getElementById('err-msg');
-    el.textContent = 'Error: ' + e.message;
-    el.style.display = 'block';
+    el.textContent = 'Error: ' + e.message; el.style.display = 'block';
   }
 }
 
-// ── DETALLE JOYERO (vista jefe) ──────────────────────────
-async function showDetalle(wid) {
-  STATE.screen = 'detalle';
-  render(header('Jefe de área') + `<div class="page"><div class="loading"><div class="spinner"></div>Cargando perfil...</div></div>`);
+// ── DETALLE ──────────────────────────────────────────────
+async function verDetalle(pid) {
+  STATE.section = 'detalle'; STATE.detailId = pid;
+  renderShell('Ficha de proyecto', '', `<div class="loading"><div class="spinner"></div>Cargando ficha...</div>`);
   try {
-    const w = STATE.workers.find(x => x.id === wid);
-    const proyectos = await db(`proyectos?joyero_id=eq.${wid}&order=fecha.desc`);
-    const activo = proyectos.find(p => p.estado === 'activo');
-    const historial = proyectos.filter(p => p.estado === 'completado');
-    let mats = [];
-    if (activo) mats = await db(`materiales?proyecto_id=eq.${activo.id}`);
-    renderDetalle(w, activo, mats, historial);
-  } catch(e) {
-    render(header('Jefe de área') + `<div class="page"><div class="error-banner" style="display:block">Error: ${e.message}</div></div>`);
-  }
+    const [p, mats] = await Promise.all([
+      db(`proyectos?id=eq.${pid}`).then(r => r[0]),
+      db(`materiales?proyecto_id=eq.${pid}`)
+    ]);
+    const w = STATE.workers.find(x => x.id === p.joyero_id);
+    const matsHtml = mats.length ? mats.map(m =>
+      `<div class="field-pill"><p class="fp-label">${m.tipo}</p><p class="fp-value">${parseFloat(m.gramos).toFixed(2)} g</p></div>`).join('')
+      : '<p style="font-size:13px;color:var(--ink-soft)">Sin materiales.</p>';
+
+    const fields = [
+      { label: 'Tipo de oro',     val: p.tipo_oro },
+      { label: 'Grosor',          val: p.grosor_mm ? p.grosor_mm + ' mm' : null },
+      { label: 'Peso pieza',      val: p.peso_gr ? p.peso_gr + ' g' : null },
+      { label: 'Fecha entrega',   val: p.fecha_entrega },
+      { label: 'Talla hombre',    val: p.talla_hombre },
+      { label: 'Grabado hombre',  val: p.grabado_hombre },
+      { label: 'Talla mujer',     val: p.talla_mujer },
+      { label: 'Grabado mujer',   val: p.grabado_mujer },
+    ].filter(f => f.val);
+
+    const fieldsHtml = fields.length ? fields.map(f =>
+      `<div class="field-pill"><p class="fp-label">${f.label}</p><p class="fp-value">${f.val}</p></div>`).join('')
+      : '';
+
+    const actionBtns = p.estado === 'activo'
+      ? `<button class="btn-status btn-completar" onclick="cambiarEstado('${p.id}','completado')">✓ Marcar completado</button>
+         <button class="btn-status btn-cancelar"  onclick="cambiarEstado('${p.id}','cancelado')">✕ Cancelar proyecto</button>`
+      : `<button class="btn-status btn-reactivar" onclick="cambiarEstado('${p.id}','activo')">↺ Reactivar</button>`;
+
+    document.getElementById('page-content').innerHTML = `
+      <button class="back-btn" onclick="setSection('proyectos')">← Volver a proyectos</button>
+      <div class="detail-header">
+        <p class="detail-code">${p.codigo || 'Sin código'} ${p.ciudad ? '· ' + p.ciudad : ''}</p>
+        <p class="detail-name">${p.nombre}</p>
+        <div class="detail-meta">
+          <span>${w ? w.nombre : '—'}</span>
+          <span>Ingreso: ${p.fecha}</span>
+          ${p.fecha_entrega ? `<span>Entrega: ${p.fecha_entrega}</span>` : ''}
+          <span class="badge badge-${p.estado}">${p.estado}</span>
+        </div>
+        <div class="detail-actions">${actionBtns}</div>
+      </div>
+
+      <div class="section-title">Material recibido</div>
+      <div class="form-card" style="padding:1rem">
+        <div class="fields-grid">${matsHtml}</div>
+      </div>
+
+      ${fields.length ? `
+      <div class="section-title">Ficha técnica</div>
+      <div class="form-card" style="padding:1rem">
+        <div class="fields-grid">${fieldsHtml}</div>
+      </div>` : ''}
+
+      ${p.notas ? `
+      <div class="section-title">Datos adicionales</div>
+      <div class="notes-box">${p.notas}</div>` : ''}
+
+      <div id="status-msg"></div>`;
+  } catch(e) { document.getElementById('page-content').innerHTML = `<div class="error-banner" style="display:block">Error: ${e.message}</div>`; }
 }
 
-function renderDetalle(w, activo, mats, historial) {
-  const matsHtml = mats.length ? mats.map(m => `
-    <div class="mat-pill">
-      <p class="mat-tipo">${m.tipo}</p>
-      <p class="mat-g">${parseFloat(m.gramos).toFixed(1)} g</p>
-    </div>`).join('') : '<p class="empty">Sin materiales registrados.</p>';
+async function cambiarEstado(pid, estado) {
+  try {
+    await db(`proyectos?id=eq.${pid}`, { method: 'PATCH', body: JSON.stringify({ estado }) });
+    verDetalle(pid);
+  } catch(e) { alert('Error: ' + e.message); }
+}
 
-  const histHtml = historial.length ? historial.map(h => `
-    <div class="history-item">
-      <div>
-        <p class="history-name">${h.nombre}</p>
-        <p class="history-meta">${h.descripcion || '—'}</p>
+// ── SHELL ────────────────────────────────────────────────
+function renderShell(title, sub, content) {
+  render(`
+  <div class="app-layout">
+    ${sidebar()}
+    <div class="main">
+      <div class="topbar">
+        <div><p class="topbar-title">${title}</p>${sub?`<p class="topbar-sub">${sub}</p>`:''}</div>
       </div>
-      <div class="history-right">
-        <span class="badge" style="background:#EAF3DE;color:#3B6D11">Completado</span>
-        <p class="history-meta" style="margin-top:4px">${h.fecha}</p>
-      </div>
-    </div>`).join('') : '<p class="empty">Sin historial aún.</p>';
-
-  render(header('Jefe de área') + `
-  <div class="page">
-    <button class="back-btn" onclick="showJefe()">← Volver al equipo</button>
-    <div class="profile-header">
-      <div class="profile-avatar">${w.iniciales}</div>
-      <div>
-        <p style="font-size:18px;font-weight:500">${w.nombre}</p>
-        <p style="font-size:13px;color:var(--ink-soft)">${w.rol}</p>
-        <span class="badge ${activo ? 'badge-active' : 'badge-idle'}" style="margin-top:6px;display:inline-block">
-          ${activo ? 'En producción' : 'Disponible'}
-        </span>
-      </div>
+      <div class="page" id="page-content">${content}</div>
     </div>
-
-    <div class="section-title">Proyecto actual</div>
-    <div class="current-job-card">
-      ${activo ? `
-        <p class="job-name">${activo.nombre}</p>
-        <p class="job-date">Desde ${activo.fecha}${activo.descripcion ? ' · ' + activo.descripcion : ''}</p>
-        <p class="field-label" style="margin-bottom:8px">Materiales asignados</p>
-        <div class="mats-grid">${matsHtml}</div>
-      ` : `<p class="empty">Sin proyecto activo actualmente.</p>`}
-    </div>
-
-    <div class="section-title">Historial</div>
-    ${histHtml}
   </div>`);
 }
 
-// ── JOYERO (vista propia) ────────────────────────────────
-async function showJoyero(wid) {
-  STATE.screen = 'joyero';
-  const w = STATE.workers.find(x => x.id === wid);
-  render(header(w.nombre) + `<div class="page"><div class="loading"><div class="spinner"></div>Cargando tu información...</div></div>`);
+function verDetalle(pid) {
+  STATE.section = 'detalle'; STATE.detailId = pid;
+  showDetalle_inner(pid);
+}
+
+async function showDetalle_inner(pid) {
+  renderShell('Ficha de proyecto', '', `<div class="loading"><div class="spinner"></div>Cargando ficha...</div>`);
   try {
-    const proyectos = await db(`proyectos?joyero_id=eq.${wid}&order=fecha.desc`);
-    const activo = proyectos.find(p => p.estado === 'activo');
-    const historial = proyectos.filter(p => p.estado === 'completado');
-    let mats = [];
-    if (activo) mats = await db(`materiales?proyecto_id=eq.${activo.id}`);
-    renderJoyero(w, activo, mats, historial);
-  } catch(e) {
-    render(header(w.nombre) + `<div class="page"><div class="error-banner" style="display:block">Error: ${e.message}</div></div>`);
-  }
+    const [p, mats] = await Promise.all([
+      db(`proyectos?id=eq.${pid}`).then(r => r[0]),
+      db(`materiales?proyecto_id=eq.${pid}`)
+    ]);
+    const w = STATE.workers.find(x => x.id === p.joyero_id);
+    const matsHtml = mats.length ? mats.map(m =>
+      `<div class="field-pill"><p class="fp-label">${m.tipo}</p><p class="fp-value">${parseFloat(m.gramos).toFixed(2)} g</p></div>`).join('')
+      : '<p style="font-size:13px;color:var(--ink-soft)">Sin materiales.</p>';
+    const fields = [
+      { label: 'Tipo de oro',    val: p.tipo_oro },
+      { label: 'Grosor',         val: p.grosor_mm ? p.grosor_mm + ' mm' : null },
+      { label: 'Peso pieza',     val: p.peso_gr ? p.peso_gr + ' g' : null },
+      { label: 'Fecha entrega',  val: p.fecha_entrega },
+      { label: 'Talla hombre',   val: p.talla_hombre },
+      { label: 'Grabado hombre', val: p.grabado_hombre },
+      { label: 'Talla mujer',    val: p.talla_mujer },
+      { label: 'Grabado mujer',  val: p.grabado_mujer },
+    ].filter(f => f.val);
+    const fieldsHtml = fields.map(f =>
+      `<div class="field-pill"><p class="fp-label">${f.label}</p><p class="fp-value">${f.val}</p></div>`).join('');
+    const actionBtns = p.estado === 'activo'
+      ? `<button class="btn-status btn-completar" onclick="cambiarEstado('${p.id}','completado')">✓ Marcar completado</button>
+         <button class="btn-status btn-cancelar"  onclick="cambiarEstado('${p.id}','cancelado')">✕ Cancelar</button>`
+      : `<button class="btn-status btn-reactivar" onclick="cambiarEstado('${p.id}','activo')">↺ Reactivar</button>`;
+    document.getElementById('page-content').innerHTML = `
+      <button class="back-btn" onclick="setSection('proyectos')">← Volver a proyectos</button>
+      <div class="detail-header">
+        <p class="detail-code">${p.codigo||'Sin código'}${p.ciudad?' · '+p.ciudad:''}</p>
+        <p class="detail-name">${p.nombre}</p>
+        <div class="detail-meta">
+          <span>${w?w.nombre:'—'}</span>
+          <span>Ingreso: ${p.fecha}</span>
+          ${p.fecha_entrega?`<span>Entrega: ${p.fecha_entrega}</span>`:''}
+          <span class="badge badge-${p.estado}">${p.estado}</span>
+        </div>
+        <div class="detail-actions">${actionBtns}</div>
+      </div>
+      <div class="section-title">Material recibido</div>
+      <div class="form-card" style="padding:1rem"><div class="fields-grid">${matsHtml}</div></div>
+      ${fields.length?`<div class="section-title">Ficha técnica</div><div class="form-card" style="padding:1rem"><div class="fields-grid">${fieldsHtml}</div></div>`:''}
+      ${p.notas?`<div class="section-title">Datos adicionales</div><div class="notes-box">${p.notas}</div>`:''}`;
+  } catch(e) { document.getElementById('page-content').innerHTML = `<div class="error-banner" style="display:block">Error: ${e.message}</div>`; }
 }
 
-function renderJoyero(w, activo, mats, historial) {
-  const matsHtml = mats.length ? mats.map(m => `
-    <div class="mat-pill">
-      <p class="mat-tipo">${m.tipo}</p>
-      <p class="mat-g">${parseFloat(m.gramos).toFixed(1)} g</p>
-    </div>`).join('') : '<p class="empty">Sin materiales registrados.</p>';
-
-  const histHtml = historial.length ? historial.map(h => `
-    <div class="history-item">
-      <div>
-        <p class="history-name">${h.nombre}</p>
-        <p class="history-meta">${h.descripcion || '—'}</p>
-      </div>
-      <div class="history-right">
-        <span class="badge" style="background:#EAF3DE;color:#3B6D11">Completado</span>
-        <p class="history-meta" style="margin-top:4px">${h.fecha}</p>
-      </div>
-    </div>`).join('') : '<p class="empty">Sin historial aún.</p>';
-
-  render(header(w.nombre) + `
-  <div class="page">
-    <div class="profile-header">
-      <div class="profile-avatar">${w.iniciales}</div>
-      <div>
-        <p style="font-size:18px;font-weight:500">${w.nombre}</p>
-        <p style="font-size:13px;color:var(--ink-soft)">${w.rol}</p>
-        <span class="badge ${activo ? 'badge-active' : 'badge-idle'}" style="margin-top:6px;display:inline-block">
-          ${activo ? 'En producción' : 'Disponible'}
-        </span>
-      </div>
-    </div>
-
-    <div class="section-title">Proyecto actual</div>
-    <div class="current-job-card">
-      ${activo ? `
-        <p class="job-name">${activo.nombre}</p>
-        <p class="job-date">Desde ${activo.fecha}${activo.descripcion ? ' · ' + activo.descripcion : ''}</p>
-        <p class="field-label" style="margin-bottom:8px">Materiales asignados</p>
-        <div class="mats-grid">${matsHtml}</div>
-      ` : `<p class="empty">Sin proyecto activo. El jefe de área aún no ha asignado trabajo.</p>`}
-    </div>
-
-    <div class="section-title">Mi historial</div>
-    ${histHtml}
-  </div>`);
-}
+function showDetalle() { if (STATE.detailId) showDetalle_inner(STATE.detailId); else showProyectos(); }
 
 // ── INIT ─────────────────────────────────────────────────
-loadWorkers();
+loadAndLogin();
 </script>
 </body>
 </html>
