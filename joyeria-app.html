@@ -33,6 +33,21 @@ body { font-family: 'DM Sans', sans-serif; background: var(--surface); color: va
 .wl-name { font-size: 14px; font-weight: 500; color: var(--ink); }
 .wl-role { font-size: 12px; color: var(--ink-soft); }
 
+/* PIN */
+.pin-screen { text-align: center; }
+.pin-back { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 6px; padding: 0; }
+.pin-back:hover { color: var(--ink); }
+.pin-name { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.pin-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 1.5rem; }
+.pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 1.5rem; }
+.pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-strong); background: transparent; transition: background 0.15s; }
+.pin-dot.filled { background: var(--gold); border-color: var(--gold); }
+.pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-key { padding: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); font-family: 'DM Serif Display', serif; font-size: 20px; cursor: pointer; transition: background 0.12s, border-color 0.12s; color: var(--ink); }
+.pin-key:hover { background: var(--gold-pale); border-color: var(--gold); }
+.pin-key.del { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink-soft); }
+.pin-error { color: #A32D2D; font-size: 13px; margin-top: 10px; min-height: 20px; }
+
 /* LAYOUT */
 .app-layout { display: flex; min-height: 100vh; }
 .sidebar { width: var(--sidebar-w); background: white; border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 20; }
@@ -176,9 +191,17 @@ async function loadAndLogin() {
   showLogin();
 }
 
+const WORKER_PINS = {
+  'Francis Belmar':    '1234',
+  'Ricardo Rodriguez': '5678',
+  'Carlos Molina':     '9123',
+};
+
+let PIN_STATE = { wid: null, nombre: null, iniciales: null, rol: null, entered: '' };
+
 function showLogin() {
   const btns = STATE.workers.map(w => `
-    <button class="worker-login-btn" onclick="doLogin('${w.id}')">
+    <button class="worker-login-btn" onclick="selectWorker('${w.id}')">
       <div class="wl-avatar">${w.iniciales}</div>
       <div><p class="wl-name">${w.nombre}</p><p class="wl-role">${w.rol}</p></div>
     </button>`).join('');
@@ -195,10 +218,59 @@ function showLogin() {
   </div>`);
 }
 
-function doLogin(wid) {
+function selectWorker(wid) {
   const w = STATE.workers.find(x => x.id === wid);
-  STATE.user = w; STATE.workerId = wid; STATE.screen = 'app'; STATE.section = 'joyeros';
-  showApp();
+  PIN_STATE = { wid, nombre: w.nombre, iniciales: w.iniciales, rol: w.rol, entered: '' };
+  showPin();
+}
+
+function showPin(error = '') {
+  const dots = [0,1,2,3].map(i =>
+    `<div class="pin-dot ${i < PIN_STATE.entered.length ? 'filled' : ''}"></div>`).join('');
+  render(`
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-mark">Departamento de joyería</div>
+      <h1 class="login-title">TallerPro</h1>
+      <div class="login-card pin-screen">
+        <button class="pin-back" onclick="showLogin()">← Volver</button>
+        <div class="wl-avatar" style="width:52px;height:52px;font-size:15px;margin:0 auto 12px">${PIN_STATE.iniciales}</div>
+        <p class="pin-name">${PIN_STATE.nombre}</p>
+        <p class="pin-hint">Ingresa tu PIN de 4 dígitos</p>
+        <div class="pin-dots">${dots}</div>
+        <div class="pin-keypad">
+          ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="pin-key" onclick="pinPress('${n}')">${n}</button>`).join('')}
+          <div></div>
+          <button class="pin-key" onclick="pinPress('0')">0</button>
+          <button class="pin-key del" onclick="pinDel()">⌫</button>
+        </div>
+        <p class="pin-error">${error}</p>
+      </div>
+    </div>
+  </div>`);
+}
+
+function pinPress(n) {
+  if (PIN_STATE.entered.length >= 4) return;
+  PIN_STATE.entered += n;
+  if (PIN_STATE.entered.length === 4) {
+    const correct = WORKER_PINS[PIN_STATE.nombre];
+    if (PIN_STATE.entered === correct) {
+      const w = STATE.workers.find(x => x.id === PIN_STATE.wid);
+      STATE.user = w; STATE.workerId = PIN_STATE.wid; STATE.screen = 'app'; STATE.section = 'joyeros';
+      showApp();
+    } else {
+      PIN_STATE.entered = '';
+      showPin('PIN incorrecto, intenta nuevamente');
+    }
+  } else {
+    showPin();
+  }
+}
+
+function pinDel() {
+  PIN_STATE.entered = PIN_STATE.entered.slice(0, -1);
+  showPin();
 }
 
 function logout() { STATE.screen = 'login'; STATE.user = null; STATE.workerId = null; showLogin(); }
