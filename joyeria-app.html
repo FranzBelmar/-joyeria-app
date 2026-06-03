@@ -383,9 +383,10 @@ const H = { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorizati
 
 async function db(path, opts = {}) {
   const r = await fetch(SUPA_URL + '/rest/v1/' + path, { headers: H, ...opts });
-  if (!r.ok) { const e = await r.json(); throw new Error(e.message || r.statusText); }
-  if (r.status === 204) return null;
-  return r.json();
+  const text = await r.text();
+  const data = text ? JSON.parse(text) : null;
+  if (!r.ok) throw new Error((data && data.message) || r.statusText);
+  return data;
 }
 
 let STATE = { screen: 'login', user: null, role: null, workerId: null, workers: [], detail: null };
